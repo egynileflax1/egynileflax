@@ -158,7 +158,7 @@ export const TRANSLATIONS: Record<LanguageCode, UITranslations> = {
     },
     hero: {
       badge: "ISO 9001:2015 Certified • Since 2008 • Tanta, Egypt",
-      titleLine1: "Premium Egyptian Flax Fibre",
+      titleLine1: "Premium Egyptian Flax Fiber",
       titleHighlight: "From Nile Delta Fields to Global Spinning Mills",
       subtitle:
         "Our Tanta mill processes Scutched Flax (Grade A & B), Flax Arrous, Hackled Flax, Flax Dolls, and Sliver for spinning mills, chemical industries, and sanitary buyers in 23+ countries.",
@@ -303,7 +303,7 @@ export const TRANSLATIONS: Record<LanguageCode, UITranslations> = {
     },
     footer: {
       rights: "© 2026 Egy Nile Flax™ Overseas Co. All rights reserved. Operating Since 2008.",
-      tagline: "ISO 9001:2015 Certified Processor of Premium Egyptian Flax Fibre — Tanta, Gharbia, Egypt.",
+      tagline: "ISO 9001:2015 Certified Processor of Premium Egyptian Flax Fiber — Tanta, Gharbia, Egypt.",
       navigation: "Navigation",
       productLines: "Product Lines",
       contactTitle: "Contact",

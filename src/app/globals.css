@@ -33,6 +33,15 @@ body {
     "Helvetica Neue", Arial, sans-serif;
 }
 
+/* Prevent mobile browsers (especially iOS Safari) from auto-zooming on field focus */
+@media (pointer: coarse), (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
 /* Hide scrollbars on horizontal swipeable mobile tab strips while keeping scroll functionality */
 .no-scrollbar::-webkit-scrollbar {
   display: none;

@@ -3,17 +3,12 @@ import {
   ADMIN_COOKIE_NAME,
   getAdminSecret,
   getAdminSessionUser,
+  getAllowedAdminEmails,
 } from "@/lib/adminAuth";
 
 export async function GET() {
   const user = await getAdminSessionUser();
-  const allowedList = (
-    process.env.ADMIN_ALLOWED_EMAILS ||
-    "egynileflax1@gmail.com,hazemmf3501@gmail.com,hazemyasser991@gmail.com"
-  )
-    .split(",")
-    .map((e) => e.trim().toLowerCase())
-    .filter(Boolean);
+  const allowedList = getAllowedAdminEmails();
 
   return NextResponse.json({
     authenticated: Boolean(user),

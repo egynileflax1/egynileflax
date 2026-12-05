@@ -1631,7 +1631,6 @@ export default function AdminCrmDashboard() {
                     {(allowedAdmins.length > 0
                       ? allowedAdmins
                       : [
-                          "egynileflax1@gmail.com",
                           "hazemmf3501@gmail.com",
                           "hazemyasser991@gmail.com",
                         ]

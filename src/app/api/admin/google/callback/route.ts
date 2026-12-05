@@ -5,6 +5,7 @@ import {
   ADMIN_COOKIE_OPTIONS,
   createAdminSessionToken,
   getAdminSecret,
+  getAllowedAdminEmails,
 } from "@/lib/adminAuth";
 
 const OAUTH_STATE_COOKIE = "egynileflax_oauth_state";
@@ -76,13 +77,7 @@ export async function GET(request: Request) {
       email_verified?: boolean;
     };
 
-    const allowedList = (
-      process.env.ADMIN_ALLOWED_EMAILS ||
-      "egynileflax1@gmail.com,hazemmf3501@gmail.com,hazemyasser991@gmail.com"
-    )
-      .split(",")
-      .map((e) => e.trim().toLowerCase())
-      .filter(Boolean);
+    const allowedList = getAllowedAdminEmails();
 
     const email = (userInfo.email || "").toLowerCase();
     if (!userInfo.email_verified || !allowedList.includes(email)) {

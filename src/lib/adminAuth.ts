@@ -3,6 +3,15 @@ import { cookies } from "next/headers";
 
 export const ADMIN_COOKIE_NAME = "egynileflax_admin_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
+const DEFAULT_ALLOWED_ADMIN_EMAILS =
+  "hazemmf3501@gmail.com,hazemyasser991@gmail.com";
+
+export function getAllowedAdminEmails(): string[] {
+  return (process.env.ADMIN_ALLOWED_EMAILS || DEFAULT_ALLOWED_ADMIN_EMAILS)
+    .split(",")
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
+}
 
 export interface AdminSessionUser {
   email: string;
@@ -78,10 +87,13 @@ export function parseAdminSessionToken(token: string | undefined): {
       email?: string;
       name?: string;
     };
-    const valid = typeof parsed.exp === "number" && parsed.exp > Math.floor(Date.now() / 1000);
+    const email = typeof parsed.email === "string" ? parsed.email.trim().toLowerCase() : "";
+    const notExpired = typeof parsed.exp === "number" && parsed.exp > Math.floor(Date.now() / 1000);
+    const isAllowed = Boolean(email) && getAllowedAdminEmails().includes(email);
+    const valid = notExpired && isAllowed;
     return {
       valid,
-      email: valid && typeof parsed.email === "string" ? parsed.email : "",
+      email: valid ? email : "",
       name: valid && typeof parsed.name === "string" ? parsed.name : "",
     };
   } catch {
